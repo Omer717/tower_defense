@@ -30,7 +30,6 @@ class MainMenuScreen:
         ]
 
     def start_game(self):
-        pygame.mouse.set_cursor(pygame.SYSTEM_CURSOR_ARROW)
         self.event_bus.publish(ScreenEvents.START_GAME)
 
     def quit_game(self):

@@ -29,7 +29,7 @@ class GameState:
         self.wave_manager = WaveManager(self, self.event_bus)
         self.pointer = Pointer(self)
 
-        self.game_ui = GameUI(self)
+        self.game_ui = GameUI(self, event_bus)
         self.hovered_tower = None
         self.selected_tower = None
         self.selected_tile = None

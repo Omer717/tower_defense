@@ -73,6 +73,7 @@ def handle_game(dt):
     game_state.enemy_manager.update_enemies(dt)
     game_state.tower_manager.update_towers(dt)
 
+    game_state.game_ui.update(dt)
     # --- Draw ---
     screen.fill((30, 30, 30))
 
