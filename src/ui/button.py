@@ -19,9 +19,22 @@ class Button:
         self.font = font or pygame.font.SysFont("arial", 24)
 
         self.hovered = False
+        self.enabled = True
+
+    def set_text(self, text):
+        self.text = text
+
+    def set_enabled(self, is_enabled):
+        self.enabled = is_enabled
 
     def update(self, events):
+
+        if not self.enabled:
+            self.hovered = False
+            return
+
         mouse_pos = pygame.mouse.get_pos()
+
         self.hovered = self.rect.collidepoint(mouse_pos)
 
         for event in events:
@@ -29,10 +42,14 @@ class Button:
                 if event.button == 1 and self.hovered:
                     self.on_click()  # trigger callback
 
-    def draw(self, surface):
-        color = self.color_hover if self.hovered else self.color_idle
-        pygame.draw.rect(surface, color, self.rect, border_radius=6)
+    def draw(self, screen):
+        if not self.enabled:
+            color = (120, 120, 120)
+        else:
+            color = (200, 200, 200) if self.hovered else (160, 160, 160)
 
-        text_surf = self.font.render(self.text, True, self.color_text)
+        pygame.draw.rect(screen, color, self.rect, border_radius=6)
+
+        text_surf = self.font.render(self.text, True, (0, 0, 0))
         text_rect = text_surf.get_rect(center=self.rect.center)
-        surface.blit(text_surf, text_rect)
+        screen.blit(text_surf, text_rect)

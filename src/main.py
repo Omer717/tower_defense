@@ -67,13 +67,13 @@ def handle_tower_placement(tile, game_state: GameState):
     print(f"Placed tower at: {tile_x}, {tile_y}")
 
 
-def handle_game(dt):
+def handle_game(dt, events):
     # --- Update ---
     game_state.wave_manager.update_wave(dt)
     game_state.enemy_manager.update_enemies(dt)
     game_state.tower_manager.update_towers(dt)
 
-    game_state.game_ui.update(dt)
+    game_state.game_ui.update(dt, events)
     # --- Draw ---
     screen.fill((30, 30, 30))
 
@@ -89,8 +89,8 @@ def handle_game(dt):
     game_state.game_ui.draw(screen)
 
 
-def handle_game_events():
-    for event in pygame.event.get():
+def handle_game_events(events):
+    for event in events:
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             handle_mouse_click(event, game_state)
@@ -110,8 +110,9 @@ def main():
 
         if game_state.current_state == ScreenState.GAME_RUNNING:
             game_state.pointer.update()
-            handle_game_events()
-            handle_game(dt)
+            events = pygame.event.get()
+            handle_game_events(events)
+            handle_game(dt, events)
 
         elif game_state.current_state == ScreenState.MAIN_MENU:
             main_menu_screen.update(pygame.event.get())

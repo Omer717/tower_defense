@@ -15,6 +15,8 @@ class WaveAnnouncement:
             GameEvent.WAVE_STARTED, lambda wave: self.announce(f"WAVE {wave} STARTED"))
         event_bus.subscribe(
             GameEvent.WAVE_COMPLETED, lambda wave: self.announce(f"WAVE {wave} CLEARED"))
+        event_bus.subscribe(GameEvent.GAME_WON,
+                            lambda _: self.announce("GAME WON!"))
 
     def announce(self, message):
         self.text = self.font.render(message, True, (255, 255, 255))

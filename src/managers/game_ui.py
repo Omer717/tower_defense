@@ -1,6 +1,8 @@
 import pygame
 
-from settings import GAME_FONT_NAME
+from events.game_event import GameEvent
+from settings import GAME_FONT_NAME, SCREEN_HEIGHT, SCREEN_WIDTH
+from ui.button import Button
 from ui.wave_announcement import WaveAnnouncement
 
 
@@ -10,6 +12,8 @@ class GameUI:
         self.font = pygame.font.Font(font_name, font_size)
         self.padding = 10
         self.line_height = font_size + 15  # spacing between lines
+
+        self.event_bus = event_bus
 
         self.heart_img = pygame.image.load(
             "assets/icons/heart.png").convert_alpha()
@@ -23,8 +27,34 @@ class GameUI:
         self.wave_announcement = WaveAnnouncement(
             event_bus, pygame.font.Font(font_name, 50))
 
-    def update(self, dt):
+        self.start_waves_button = Button(
+            x=SCREEN_WIDTH - 300,
+            y=SCREEN_HEIGHT - 100,
+            w=250,
+            h=50,
+            text="Start Waves",
+            on_click=self.notify_start_game,
+            font=self.font
+        )
+
+        self.event_bus.subscribe(GameEvent.WAVE_STARTED, self.on_wave_started)
+        self.event_bus.subscribe(
+            GameEvent.WAVE_COMPLETED, self.on_wave_completed)
+
+    def on_wave_started(self, _):
+        self.start_waves_button.set_text("Running..")
+        self.start_waves_button.set_enabled(False)
+
+    def on_wave_completed(self, _):
+        self.start_waves_button.set_text("Next Wave")
+        self.start_waves_button.set_enabled(True)
+
+    def notify_start_game(self):
+        self.game_state.wave_manager.next_wave()
+
+    def update(self, dt, events):
         self.wave_announcement.update(dt)
+        self.start_waves_button.update(events)
 
     def draw(self, screen):
         x = self.padding
@@ -61,3 +91,4 @@ class GameUI:
             y += self.line_height
 
         self.wave_announcement.draw(screen)
+        self.start_waves_button.draw(screen)

@@ -9,3 +9,4 @@ class GameEvent(Enum):
     ENEMY_SPAWNED = "enemy_spawned",
     WAVE_STARTED = "wave_started"
     WAVE_COMPLETED = "wave_completed"
+    GAME_WON = "game_won"

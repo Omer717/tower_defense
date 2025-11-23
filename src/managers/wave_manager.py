@@ -8,7 +8,7 @@ from wave_generation.enemy_type import EnemyType
 
 
 class WaveManager:
-    def __init__(self, game_state, event_bus, wave_defenitions = []) -> None:
+    def __init__(self, game_state, event_bus, wave_defenitions=[]) -> None:
         self.game_state = game_state
         self.event_bus = event_bus
         self.wave_defenitions = wave_defenitions
@@ -39,7 +39,8 @@ class WaveManager:
         # spawn enemies
         for enemy_type, enemy_count in wave:
             for _ in range(enemy_count):
-                enemy = EnemyFactory.create(enemy_type, self.game_state.path.pixel_path)
+                enemy = EnemyFactory.create(
+                    enemy_type, self.game_state.path.pixel_path)
                 self.enemies_in_wave.append(enemy)
 
         self.event_bus.publish(GameEvent.WAVE_STARTED, self.active_wave + 1)
@@ -52,15 +53,19 @@ class WaveManager:
                 self.event_bus.publish(GameEvent.ENEMY_SPAWNED, enemy)
                 self.next_enemy_index += 1
                 self.spawn_timer = 0
+        elif self.is_wave_over() and self.active_wave + 1 >= len(self.wave_defenitions):
+            self.wave_complete_handled = True
+            self.event_bus.publish(GameEvent.GAME_WON)
         elif self.is_wave_over() and not self.wave_complete_handled:
             print("Wave completed")
             self.wave_complete_handled = True
-            self.event_bus.publish(GameEvent.WAVE_COMPLETED, self.active_wave + 1)
+            self.event_bus.publish(
+                GameEvent.WAVE_COMPLETED, self.active_wave + 1)
 
-
-    def generate_waves(self, num_of_waves):        
+    def generate_waves(self, num_of_waves):
         for i in range(num_of_waves):
-            self.wave_defenitions.append(WaveManager.generate_wave_definition(i))
+            self.wave_defenitions.append(
+                WaveManager.generate_wave_definition(i))
 
     def is_wave_over(self):
         return self.active_wave != -1 and self.next_enemy_index <= len(self.enemies_in_wave) and not self.game_state.enemy_manager.active_enemies
@@ -79,7 +84,7 @@ class WaveManager:
 
         # Determine counts for each type
         # EASY decreases over time
-        easy_count = max(1, total_enemies - wave_number)  
+        easy_count = max(1, total_enemies - wave_number)
         # REGULAR increases as waves progress
         regular_count = min(total_enemies - easy_count, wave_number // 2)
         # HEAVY appears every 5 waves
