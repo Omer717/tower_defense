@@ -1,4 +1,3 @@
-from entities.tower import Tower
 from typing import TYPE_CHECKING
 
 from entities.towers.rapid_fire_tower import RapidFireTower
@@ -24,7 +23,6 @@ class TowerManager:
     def draw_towers(self, screen, selected_tower=None):
         for tower in self.towers:
             tower.draw(screen, is_selected=(tower == selected_tower))
-
 
     def is_tower_at(self, tile):
         for tower in self.towers:
