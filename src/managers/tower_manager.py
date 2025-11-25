@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING
 
 from entities.towers.rapid_fire_tower import RapidFireTower
+from entities.towers.spalsh_tower import SplashTower
 
 if TYPE_CHECKING:
     from game_state import GameState  # imported only for type checking
@@ -13,7 +14,7 @@ class TowerManager:
         self.bullet_manager = game_state.bullet_manager
 
     def add_tower_at(self, tile):
-        self.towers.append(RapidFireTower(tile[0], tile[1]))
+        self.towers.append(SplashTower(tile[0], tile[1]))
 
     def update_towers(self, dt):
         for tower in self.towers:

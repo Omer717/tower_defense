@@ -1,6 +1,7 @@
 import pygame
 
-from entities.bullet import Bullet
+from entities.bullets.bullet import Bullet
+from entities.bullets.splash_bullet import SplashBullet
 
 
 class BulletManager:
@@ -17,10 +18,10 @@ class BulletManager:
         bullet = Bullet(pos, target, speed, damage, color)
         self.bullets.append(bullet)
 
-    # def spawn_splash_bullet(self, pos, target, damage, splash_radius, speed=200):
-    #     """AOE/splash damage projectile."""
-    #     bullet = SplashBullet(pos, target, damage, splash_radius, speed)
-    #     self.bullets.append(bullet)
+    def spawn_splash_bullet(self, pos, target, damage, splash_radius, speed=200):
+        """AOE/splash damage projectile."""
+        bullet = SplashBullet(pos, target, splash_radius, speed, damage)
+        self.bullets.append(bullet)
 
     # ------------------------------------------
     # UPDATE & DRAW
@@ -33,8 +34,8 @@ class BulletManager:
             # If dead, handle any special effects
             if not bullet.active:
                 # Splash bullet triggers splash logic
-                # if isinstance(bullet, SplashBullet):
-                #     bullet.apply_splash_damage(enemies)
+                if isinstance(bullet, SplashBullet):
+                    bullet.on_hit(enemies)
                 self.bullets.remove(bullet)
 
     def draw(self, screen):

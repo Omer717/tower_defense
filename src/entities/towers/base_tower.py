@@ -1,5 +1,5 @@
 import pygame
-from entities.bullet import Bullet
+from entities.bullets.bullet import Bullet
 from settings import TILE_SIZE
 
 
@@ -12,6 +12,9 @@ class BaseTower:
             tile_x * TILE_SIZE + TILE_SIZE / 2,
             tile_y * TILE_SIZE + TILE_SIZE / 2
         )
+
+        self.color = (150, 150, 220)
+
         self.range = 100
         self.damage = 10
         self.bullet_speed = 200
@@ -32,7 +35,8 @@ class BaseTower:
                 self.cooldown = 1 / self.fire_rate
 
     def shoot(self, target, bullet_manager):
-        bullet_manager.spawn_bullet(self.position, target, self.damage, self.bullet_speed)
+        bullet_manager.spawn_bullet(
+            self.position, target, self.damage, self.bullet_speed)
 
     def get_target(self, enemies):
         # Simple nearest target in range
@@ -43,9 +47,9 @@ class BaseTower:
         return None
 
     def draw(self, screen, is_selected=False):
-        color = (150, 150, 220)
+        tower_draw_color = self.color
         if is_selected:
-            color = (255, 215, 0)  # Gold for selected tower
+            tower_draw_color = (255, 215, 0)  # Gold for selected tower
             self.draw_range(screen)
 
         # Draw rectangle centered at tile
@@ -55,7 +59,7 @@ class BaseTower:
             TILE_SIZE,
             TILE_SIZE
         )
-        pygame.draw.rect(screen, color, rect)
+        pygame.draw.rect(screen, tower_draw_color, rect)
 
     def draw_range(self, screen):
         pygame.draw.circle(
