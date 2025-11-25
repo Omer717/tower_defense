@@ -1,6 +1,8 @@
 from entities.tower import Tower
 from typing import TYPE_CHECKING
 
+from entities.towers.rapid_fire_tower import RapidFireTower
+
 if TYPE_CHECKING:
     from game_state import GameState  # imported only for type checking
 
@@ -8,40 +10,34 @@ if TYPE_CHECKING:
 class TowerManager:
     def __init__(self, game_state: "GameState"):
         self.towers = []
-        self.bullets = []
         self.game_state = game_state
+        self.bullet_manager = game_state.bullet_manager
 
     def add_tower_at(self, tile):
-        self.towers.append(Tower(tile[0], tile[1]))
+        self.towers.append(RapidFireTower(tile[0], tile[1]))
 
     def update_towers(self, dt):
         for tower in self.towers:
-            tower.update(dt, self.game_state.enemy_manager.active_enemies, self.bullets)
+            tower.update(
+                dt, self.game_state.enemy_manager.active_enemies, self.bullet_manager)
 
-        # Update bullets
-        for bullet in self.bullets[:]:
-            bullet.update(dt)
-            if not bullet.active:
-                self.bullets.remove(bullet)
-    
     def draw_towers(self, screen, selected_tower=None):
         for tower in self.towers:
             tower.draw(screen, is_selected=(tower == selected_tower))
-        for bullet in self.bullets:
-            bullet.draw(screen)
+
 
     def is_tower_at(self, tile):
         for tower in self.towers:
             if (tower.tile_x, tower.tile_y) == tile:
                 return True
         return False
-    
+
     def get_tower_at(self, tile):
         for tower in self.towers:
             if (tower.tile_x, tower.tile_y) == tile:
                 return tower
         return None
-    
+
     def deselect_all(self):
         for tower in self.towers:
             tower.set_selected(False)

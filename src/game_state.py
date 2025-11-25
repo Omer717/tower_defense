@@ -1,5 +1,6 @@
 from events.screen_events import ScreenEvents
 from events.screen_state import ScreenState
+from managers.bullet_manager import BulletManager
 from managers.enemy_manager import EnemyManager
 from events.game_event import GameEvent
 from managers.game_ui import GameUI
@@ -24,6 +25,7 @@ class GameState:
         self.grid = Grid(GRID_ROWS, GRID_COLS, TILE_SIZE)
         self.path = Path(PATH)
 
+        self.bullet_manager = BulletManager(self)
         self.tower_manager = TowerManager(self)
         self.enemy_manager = EnemyManager(self, self.event_bus)
         self.wave_manager = WaveManager(self, self.event_bus)

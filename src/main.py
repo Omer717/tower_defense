@@ -72,6 +72,8 @@ def handle_game(dt, events):
     game_state.wave_manager.update_wave(dt)
     game_state.enemy_manager.update_enemies(dt)
     game_state.tower_manager.update_towers(dt)
+    game_state.bullet_manager.update(
+        dt, game_state.enemy_manager.active_enemies)
 
     game_state.game_ui.update(dt, events)
     # --- Draw ---
@@ -82,6 +84,7 @@ def handle_game(dt, events):
 
     game_state.tower_manager.draw_towers(screen, game_state.selected_tower)
     game_state.enemy_manager.draw_enemies(screen)
+    game_state.bullet_manager.draw(screen)
 
     # --- Draw selected tile highlight ---
     game_state.pointer.draw(screen)
